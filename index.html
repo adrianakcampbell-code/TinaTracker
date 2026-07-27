@@ -218,7 +218,7 @@ function SchoolsTracker() {
   useEffect(() => {
     (async () => {
       try {
-        const result = await window.storage.get('schools-list', false);
+        const result = await storage.get('schools-list');
         if (result && result.value) {
           setSchools(JSON.parse(result.value).map(ensurePromotions).map(ensureContacts));
         }
@@ -233,7 +233,7 @@ function SchoolsTracker() {
     if (!loaded) return;
     (async () => {
       try {
-        const result = await window.storage.set('schools-list', JSON.stringify(schools), false);
+        const result = await storage.set('schools-list', JSON.stringify(schools));
         if (!result) setSaveError(true);
         else setSaveError(false);
       } catch (e) {
